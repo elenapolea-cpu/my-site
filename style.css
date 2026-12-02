@@ -1,0 +1,93 @@
+/* ===== Tokens (from the Figma file) ===== */
+:root{
+  --cream:#F3EEE9; --white:#FFFFFF; --brown:#635A55; --ink:#2A2220;
+  --accent:#BF5B3E; --muted:#5A4F49; --line:#D9CFC6;
+  --sand:#D9CFC6; --blush:#E5C9BD; --sage:#C9CFC4; --linen:#E3D9C8; --mauve:#D2C4BC; --mist:#C4CCD0;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Raleway',system-ui,sans-serif;
+  --wrap:1100px; --pad:clamp(20px,5vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+em{font-style:italic;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05}
+h2{font-size:clamp(32px,5vw,44px);line-height:1.1}
+h3{font-size:26px;line-height:1.2}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.num{font-family:var(--serif);font-size:32px;color:var(--accent);line-height:1}
+.small{font-size:14px}.muted{color:var(--muted)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 28px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(.92)}
+.btn.dark{background:var(--ink)}
+.btn.sm{padding:11px 24px}
+.pill{background:var(--white);color:var(--ink)}
+.pill.active{background:var(--accent);color:#fff}
+
+/* ===== Layout ===== */
+.section{padding:clamp(48px,8vw,88px) var(--pad)}
+.section.tight{padding-top:56px;padding-bottom:56px}
+.wrap{max-width:var(--wrap);margin:0 auto}
+.white{background:var(--white)}.brown{background:var(--brown);color:#fff}
+.brown em{color:inherit}
+.center{text-align:center}
+.stack{display:grid;gap:20px;align-content:start}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid.cols4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.head{display:grid;gap:16px;justify-items:center;text-align:center;padding:80px var(--pad) 48px}
+.head p{max-width:560px}
+.section>.wrap>h2{margin-bottom:40px}
+
+/* ===== Header / footer ===== */
+.site-header{background:var(--white);padding:16px var(--pad);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:26px}
+.site-header nav{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.site-header nav a:not(.btn){font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 0;border-bottom:2px solid transparent}
+.site-header nav a[aria-current="page"]{border-color:var(--accent)}
+.site-footer{background:var(--brown);color:#fff;padding:48px var(--pad)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+
+/* ===== Image slots: drop an <img> inside and it fills the slot ===== */
+.ph{display:grid;place-items:center;border-radius:14px;overflow:hidden;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:var(--sand);min-height:var(--h,320px)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sand{background:var(--sand)}.blush{background:var(--blush)}.sage{background:var(--sage)}.linen{background:var(--linen)}.mauve{background:var(--mauve)}.mist{background:var(--mist)}
+
+/* ===== Cards ===== */
+.card{background:var(--cream);border-radius:14px;padding:32px;display:grid;gap:10px;align-content:start}
+.project{background:var(--white);color:var(--ink);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.project .ph{border-radius:0;--h:220px}
+.project .body{padding:28px;display:grid;gap:10px;align-content:start;justify-items:start}
+.project .eyebrow{color:var(--muted);font-size:11px}
+.band{background:var(--accent);color:#fff;text-align:center;padding:36px var(--pad);font-family:var(--serif);font-style:italic;font-size:28px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 var(--pad) 48px}
+.project[hidden]{display:none}
+
+/* ===== Lists ===== */
+ul.checks{margin:0;padding-left:20px}
+.exp{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+
+@media (max-width:800px){
+  .split{grid-template-columns:1fr;gap:32px}
+  .split.flip>:first-child{order:2}
+  .exp{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== Added for edited design ===== */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 20px}
+.chip{background:var(--ink);color:#fff;border-radius:10px;padding:3px 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.cat{font-weight:500}
+.card p+p{margin-top:12px}
+.grid.cols5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.exp a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sub-h{margin:40px 0 8px}
+.contact-lines{display:grid;gap:4px;justify-items:center}
+.contact-lines a{text-decoration:underline;text-underline-offset:3px}
+.head p.long{max-width:680px}
